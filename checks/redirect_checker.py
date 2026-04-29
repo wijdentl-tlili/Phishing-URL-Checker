@@ -1,4 +1,5 @@
 import requests
+from config import Config
 
 def check_redirects(url):
     findings = []
@@ -6,7 +7,7 @@ def check_redirects(url):
     try:
         response = requests.get(
             url,
-            timeout=10,
+            timeout= Config.REQUEST_TIMEOUT,
             allow_redirects=True,
             headers={
                 "User-Agent": "Mozilla/5.0"

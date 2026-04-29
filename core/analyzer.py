@@ -3,6 +3,8 @@ from checks.redirect_checker import check_redirects
 from checks.whois_checker import check_whois
 from checks.ssl_checker import check_ssl
 from checks.screenshot_checker import capture_screenshot
+from checks.virustotal_checker import check_virustotal
+from checks.dom_login_detector import detect_login_form
 
 from core.scoring import calculate_score
 
@@ -23,6 +25,12 @@ def analyze_url(url):
 
     # Screenshot analysis
     findings.extend(capture_screenshot(url))
+
+    # Virustotal analysis
+    findings.extend(check_virustotal(url))
+
+    # Dom login analysis
+    findings.extend(detect_login_form(url))
 
     risk_score, verdict = calculate_score(findings)
 

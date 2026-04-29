@@ -1,5 +1,6 @@
 import sys
 from core.analyzer import analyze_url
+from core.report import generate_pdf_report
 
 def main():
     if len(sys.argv) < 2:
@@ -19,5 +20,7 @@ def main():
     for reason in result["reasons"]:
         print(f"- {reason}")
     print("\n[+] Check outputs/screenshots/ for visual preview")
+    pdf_path = generate_pdf_report(result)
+    print(f"\n[+] PDF Report generated: {pdf_path}")
 if __name__ == "__main__":
     main()

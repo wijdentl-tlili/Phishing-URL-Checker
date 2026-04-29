@@ -4,14 +4,15 @@ from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
 from webdriver_manager.chrome import ChromeDriverManager
 from selenium.webdriver.chrome.service import Service
+from config import Config
 
-OUTPUT_DIR = "outputs/screenshots"
+
 
 def capture_screenshot(url):
     findings = []
 
     try:
-        os.makedirs(OUTPUT_DIR, exist_ok=True)
+        os.makedirs(Config.SCREENSHOT_DIR, exist_ok=True)
 
         options = Options()
         options.add_argument("--headless=new")
@@ -33,8 +34,8 @@ def capture_screenshot(url):
         filename = url.replace("http://", "").replace("https://", "")
         filename = filename.replace("/", "_").replace(".", "_")
 
-        file_path = f"{OUTPUT_DIR}/{filename}.png"
-
+        file_path = f"{Config.SCREENSHOT_DIR}/{filename}.png"
+        
         driver.save_screenshot(file_path)
 
         driver.quit()

@@ -2,25 +2,11 @@ import re
 import validators
 import tldextract
 from urllib.parse import urlparse
+from config import Config
 
-SUSPICIOUS_KEYWORDS = [
-    "login",
-    "verify",
-    "secure",
-    "update",
-    "bank",
-    "confirm",
-    "account",
-    "paypal"
-]
+SUSPICIOUS_KEYWORDS = Config.SUSPICIOUS_KEYWORDS
 
-SUSPICIOUS_TLDS = [
-    "xyz",
-    "top",
-    "click",
-    "gq",
-    "tk"
-]
+SUSPICIOUS_TLDS = Config.SUSPICIOUS_TLDS
 
 def run_url_checks(url):
     findings = []
