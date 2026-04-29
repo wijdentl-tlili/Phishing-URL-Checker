@@ -18,6 +18,6 @@ def main():
     print("\nReasons:")
     for reason in result["reasons"]:
         print(f"- {reason}")
-
+    print("\n[+] Check outputs/screenshots/ for visual preview")
 if __name__ == "__main__":
     main()
