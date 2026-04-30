@@ -4,13 +4,14 @@ import tldextract
 from urllib.parse import urlparse
 from config import Config
 
+
 SUSPICIOUS_KEYWORDS = Config.SUSPICIOUS_KEYWORDS
 
 SUSPICIOUS_TLDS = Config.SUSPICIOUS_TLDS
 
 def run_url_checks(url):
     findings = []
-
+    
     # URL validation
     if not validators.url(url):
         findings.append("Invalid URL format")

@@ -28,7 +28,7 @@ def check_virustotal(url):
         analysis_id = response.json()["data"]["id"]
 
         # Step 2: wait for analysis
-        time.sleep(5)
+        time.sleep(10)
 
         report_url = f"https://www.virustotal.com/api/v3/analyses/{analysis_id}"
 
